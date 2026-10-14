@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rakesh P - DevOps Engineer</title>
+    <style>
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #888888;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+            --border-color: #e0e0e0;
+            --accent: #0066cc;
+            --accent-hover: #0052a3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        header {
+            background: var(--bg-white);
+            padding: 2.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .header-left h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            color: var(--text-primary);
+        }
+
+        .header-left p {
+            font-size: 1.2rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .header-contact {
+            text-align: right;
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .header-contact a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .header-contact a:hover {
+            text-decoration: underline;
+        }
+
+        .section {
+            background: var(--bg-white);
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--text-primary);
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.5rem;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-category {
+            background: var(--bg-light);
+            padding: 1.2rem;
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .skill-category h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.8rem;
+        }
+
+        .skill-category p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .experience-item {
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+        }
+
+        .experience-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+            margin-bottom: 0;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .job-company {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .job-dates {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        .job-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin: 1rem 0;
+            line-height: 1.8;
+        }
+
+        .achievement-list {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+
+        .achievement-list li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding-left: 1.5rem;
+            margin-bottom: 0.6rem;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .achievement-list li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        .project-item {
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: var(--bg-light);
+            border-radius: 6px;
+        }
+
+        .project-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        .project-description {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.7rem;
+            line-height: 1.7;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .cert-item {
+            padding: 1rem;
+            background: var(--bg-light);
+            border-radius: 6px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .cert-item p {
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .cert-item small {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        .education-item {
+            padding: 1.2rem;
+            background: var(--bg-light);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--accent);
+        }
+
+        .education-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .degree {
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .institution {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .education-details {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+
+        .cta-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-light);
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 1rem;
+            }
+
+            header {
+                padding: 1.5rem;
+            }
+
+            .header-left h1 {
+                font-size: 1.8rem;
+            }
+
+            .header-contact {
+                text-align: left;
+            }
+
+            .section {
+                padding: 1.5rem;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-left">
+                    <h1>Rakesh P</h1>
+                    <p>DevOps Engineer | Cloud Infrastructure Specialist</p>
+                    <p style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">Chennai, Tamil Nadu | M.Tech Cloud Computing & Blockchain</p>
+                </div>
+                <div class="header-contact">
+                    <a href="tel:+919994942972">+91 9994942972</a>
+                    <a href="mailto:rakeshperumalsamy@gmail.com">rakeshperumalsamy@gmail.com</a>
+                    <a href="https://linkedin.com/in/rakesh-p-b460a42bb" target="_blank">LinkedIn Profile</a>
+                </div>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p class="about-text">
+                DevOps Engineer with 1+ year of hands-on experience in AWS cloud infrastructure, Kubernetes (EKS), CI/CD automation, and Infrastructure as Code using Terraform. Experienced in managing production-grade deployments in the banking domain at Arab Banking Corporation. Skilled in monitoring, logging, and automating scalable cloud-native environments. Developed an AI-powered DevOps automation platform on AWS EKS integrating Claude AI for intelligent monitoring, anomaly detection, and cost optimisation. Currently pursuing M.Tech in Cloud Computing & Blockchain at SRM Institute with a strong academic performance (CGPA: 9.64).
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>☁️ Cloud (AWS)</h3>
+                    <p>EC2, S3, IAM, ECR, CloudWatch, VPC, EventBridge, ElastiCache</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🐳 Containerization</h3>
+                    <p>Docker, Container Registry, Image Management, Vulnerability Scanning</p>
+                </div>
+                <div class="skill-category">
+                    <h3>⚙️ Orchestration</h3>
+                    <p>Kubernetes (EKS, Fargate), Helm, Cluster Management, ConfigMap, Node Management</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🔄 CI/CD</h3>
+                    <p>Jenkins, GitLab CI/CD, GitHub Actions, Pipeline Automation, Manual Approval Workflows</p>
+                </div>
+                <div class="skill-category">
+                    <h3>📋 Infrastructure as Code</h3>
+                    <p>Terraform, VPC Provisioning, EC2 Automation, Security Setup, IaC Best Practices</p>
+                </div>
+                <div class="skill-category">
+                    <h3>📊 Monitoring & Logging</h3>
+                    <p>Prometheus, Grafana, AWS CloudWatch, EFK Stack, Real-time Alerting, Centralized Logging</p>
+                </div>
+                <div class="skill-category">
+                    <h3>🤖 AI Tools</h3>
+                    <p>Claude AI, Log Analysis, Anomaly Detection, Cost Optimisation, Intelligent Monitoring</p>
+                </div>
+                <div class="skill-category">
+                    <h3>💻 Scripting & OS</h3>
+                    <p>Bash, Python (Basic), Linux (RHEL), Production Support, System Administration</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Work Experience</h2>
+            <div class="experience-item">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">DevOps Engineer</div>
+                        <div class="job-company">Scalezee Technologies Pvt Ltd | Client: Arab Banking Corporation</div>
+                        <div class="job-description" style="margin: 0.3rem 0;">Chennai</div>
+                    </div>
+                    <div class="job-dates">February 2025 – May 2026</div>
+                </div>
+                <p class="job-description">
+                    Managed end-to-end deployment lifecycle across five production environments (Pre-SIT, SIT, Pre-Production, Production, DR) for a major banking institution.
+                </p>
+                <ul class="achievement-list">
+                    <li>Deployed containerized microservices on AWS EKS using Helm charts with automated, repeatable deployments</li>
+                    <li>Managed rolling updates, auto-scaling, and resource configurations across UAT and Production</li>
+                    <li>Integrated AWS ECR with vulnerability scanning; improved security by analyzing findings before production deployments</li>
+                    <li>Orchestrated CI/CD pipelines using GitLab CI/CD and Jenkins with manual approval workflows</li>
+                    <li>Implemented Prometheus and Grafana monitoring with real-time alerting for memory spikes, CPU utilization, and pod restart status</li>
+                    <li>Configured centralized logging using EFK stack and AWS CloudWatch for incident resolution</li>
+                    <li>Reduced deployment time by 40% through CI/CD workflow optimization</li>
+                    <li>Optimized infrastructure costs by automating EC2 start/stop schedules, reducing compute costs by ~35%</li>
+                    <li>Investigated and resolved CrashLoopBackOff and pod failure incidents through log analysis and node troubleshooting</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Featured Projects</h2>
+            <div class="project-item">
+                <div class="project-title">AI-Powered DevOps Automation Platform on AWS EKS</div>
+                <a href="https://github.com/rakeshperumalsamy-hash/ai-eks-devops-platform" target="_blank" class="project-link">View on GitHub →</a>
+                <p class="project-description">
+                    Built a production-grade AI-powered DevOps automation platform on AWS EKS Fargate, integrating Claude AI for intelligent monitoring, alerting, and cost optimisation. Features include: 24/7 Pod Monitor detecting CrashLoopBackOff states with AI-driven root cause analysis, Log Anomaly Detection for ERROR/FATAL patterns, EKS Upgrade Advisor with automated recommendations, and a Cost Monitor analyzing AWS spend with optimization suggestions.
+                </p>
+            </div>
+            <div class="project-item">
+                <div class="project-title">Terraform-Based DevOps Infrastructure Automation</div>
+                <p class="project-description">
+                    Provisioned GitLab + Minikube infrastructure using Terraform with automated EC2, VPC, and security setup. Integrated GitLab CI with Kubernetes for full pipeline-to-cluster automated deployment, achieving 100% Infrastructure as Code automation.
+                </p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Certifications</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <p>Terraform Associate – HashiCorp</p>
+                    <small>Terraform-003 | Valid: January 2026 – January 2028</small>
+                </div>
+                <div class="cert-item">
+                    <p>Certified Kubernetes Administrator (CKA)</p>
+                    <small>Completed: Q3 2026</small>
+                </div>
+                <div class="cert-item">
+                    <p>AWS Academy Graduate – Cloud Architecting</p>
+                    <small>Issued: April 14, 2026</small>
+                </div>
+                <div class="cert-item">
+                    <p>AWS Academy Graduate – Data Center Technician</p>
+                    <small>Issued: April 14, 2026</small>
+                </div>
+                <div class="cert-item">
+                    <p>AWS Academy Graduate – Cloud Foundations</p>
+                    <small>Issued: November 9, 2025</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="degree">Master of Technology – Cloud Computing & Blockchain</div>
+                <div class="institution">SRM Institute of Science and Technology</div>
+                <div class="education-details">2025 – 2027 | CGPA: 9.64 (Pursuing)</div>
+            </div>
+            <div class="education-item">
+                <div class="degree">Bachelor of Engineering – Mechanical Engineering</div>
+                <div class="institution">Velammal Engineering College</div>
+                <div class="education-details">2020 – 2024 | CGPA: 8.65</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Let's Connect</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">
+                I'm actively looking for DevOps engineering opportunities. Feel free to reach out to discuss cloud infrastructure, Kubernetes, or any exciting projects.
+            </p>
+            <div class="cta-links">
+                <a href="mailto:rakeshperumalsamy@gmail.com" class="btn btn-primary">Send Email</a>
+                <a href="https://linkedin.com/in/rakesh-p-b460a42bb" target="_blank" class="btn btn-secondary">View LinkedIn</a>
+                <a href="https://github.com/rakeshperumalsamy-hash" target="_blank" class="btn btn-secondary">GitHub Profile</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
